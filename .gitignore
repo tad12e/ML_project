@@ -10,3 +10,8 @@ Thumbs.db
 kaggle.json
 *.pem
 *.key
+
+# Web build outputs
+web/node_modules/
+web/dist/
+
