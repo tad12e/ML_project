@@ -13,31 +13,32 @@ import {
 } from 'recharts';
 import {
   AlertTriangle,
+  Cpu,
   Database,
   Play,
   Sliders,
   Sparkles,
   Table2,
   UserCheck,
-  Archive,
-  Cpu,
 } from 'lucide-react';
 import {
   DatasetPayload,
   ExperimentsPayload,
-  KnnConfig,
-  NeuralConfig,
   RunResult,
   SavedModelsPayload,
 } from './ml/types';
 import { evaluateSavedModel, getSplits, runLiveKnn, runLiveNeural } from './ml/engine';
-import { KnnConfigCard, NeuralConfigCard } from './components/ModelConfigCard';
+import {
+  ModelConfigCard,
+  SAVED_PRESET_DEFS,
+  SlotState,
+  applyPresetToSlot,
+} from './components/ModelConfigCard';
 import { ConfusionMatrix } from './components/ConfusionMatrix';
 import { ExplorerTab } from './components/ExplorerTab';
 import { PredictorTab } from './components/PredictorTab';
 
 type Tab = 'compare' | 'predict' | 'explore';
-type Mode = 'live' | 'saved';
 type EvalSplit = 'test' | 'val';
 
 function fmtPct(v: number | null | undefined) {
@@ -52,17 +53,71 @@ function fmtDelta(a: number | null | undefined, b: number | null | undefined) {
   return diff > 0 ? `A leads +${diff.toFixed(1)} pp` : `B leads +${Math.abs(diff).toFixed(1)} pp`;
 }
 
-function downsampleLoss(history: number[] | undefined, maxPts = 140) {
-  if (!history || history.length === 0) return [];
-  const step = Math.max(1, Math.floor(history.length / maxPts));
-  const out: Array<{ epoch: number; loss: number }> = [];
-  for (let i = 0; i < history.length; i += step) {
-    out.push({ epoch: i + 1, loss: Number(history[i].toFixed(5)) });
+function buildLossSeries(
+  histA: number[] | undefined,
+  histB: number[] | undefined,
+  maxPts = 140
+) {
+  const len = Math.max(histA?.length || 0, histB?.length || 0);
+  if (len === 0) return [];
+  const step = Math.max(1, Math.floor(len / maxPts));
+  const out: Array<{ epoch: number; lossA?: number; lossB?: number }> = [];
+  for (let i = 0; i < len; i += step) {
+    out.push({
+      epoch: i + 1,
+      lossA: histA && i < histA.length ? Number(histA[i].toFixed(5)) : undefined,
+      lossB: histB && i < histB.length ? Number(histB[i].toFixed(5)) : undefined,
+    });
   }
-  if (out[out.length - 1].epoch !== history.length) {
-    out.push({ epoch: history.length, loss: Number(history[history.length - 1].toFixed(5)) });
+  const last = len - 1;
+  if (out[out.length - 1]?.epoch !== len) {
+    out.push({
+      epoch: len,
+      lossA: histA && last < histA.length ? Number(histA[last].toFixed(5)) : undefined,
+      lossB: histB && last < histB.length ? Number(histB[last].toFixed(5)) : undefined,
+    });
   }
   return out;
+}
+
+function createDefaultSlot(presetKey: string): SlotState {
+  const base: SlotState = {
+    family: 'knn',
+    savedPreset: null,
+    knn: { k: 11, metric: 'manhattan', preproc: { missing: 'M3', encoding: 'E3', scaling: 'S2' } },
+    neural: {
+      variant: 'mlp3',
+      hiddenNeurons: 3,
+      mlpActivation: 'relu',
+      singleActivation: 'Leaky ReLU',
+      lr: 0.5,
+      epochs: 300,
+      threshold: 0.5,
+      seed: 42,
+      preproc: { missing: 'M1', encoding: 'E3', scaling: 'S3' },
+    },
+  };
+  return applyPresetToSlot(base, presetKey);
+}
+
+function runSlot(
+  dataset: DatasetPayload,
+  savedModels: SavedModelsPayload,
+  slot: SlotState
+): RunResult {
+  if (slot.savedPreset && savedModels.models[slot.savedPreset]) {
+    return evaluateSavedModel(dataset, savedModels.models[slot.savedPreset]);
+  }
+  if (slot.family === 'knn') {
+    return runLiveKnn(dataset, slot.knn);
+  }
+  return runLiveNeural(dataset, slot.neural);
+}
+
+function slotKey(slot: SlotState): string {
+  if (slot.savedPreset) return `saved:${slot.savedPreset}`;
+  if (slot.family === 'knn') return `live:knn:${JSON.stringify(slot.knn)}`;
+  return `live:nn:${JSON.stringify(slot.neural)}`;
 }
 
 export const App: React.FC = () => {
@@ -72,33 +127,16 @@ export const App: React.FC = () => {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [tab, setTab] = useState<Tab>('compare');
-  const [mode, setMode] = useState<Mode>('saved');
   const [evalSplit, setEvalSplit] = useState<EvalSplit>('test');
 
-  // Saved preset selections
-  const [savedAKey, setSavedAKey] = useState<string>('best_knn_cv');
-  const [savedBKey, setSavedBKey] = useState<string>('best_mlp_3hidden');
+  // Independent A & B slots (each can be KNN or Neural Network, saved or live!)
+  const [slotA, setSlotA] = useState<SlotState>(() => createDefaultSlot('best_knn_cv'));
+  const [slotB, setSlotB] = useState<SlotState>(() => createDefaultSlot('best_mlp_3hidden'));
 
-  // Live training configurations
-  const [liveKnnCfg, setLiveKnnCfg] = useState<KnnConfig>({
-    k: 11,
-    metric: 'manhattan',
-    preproc: { missing: 'M3', encoding: 'E3', scaling: 'S2' },
-  });
-  const [liveNeuralCfg, setLiveNeuralCfg] = useState<NeuralConfig>({
-    variant: 'mlp3',
-    hiddenNeurons: 3,
-    mlpActivation: 'relu',
-    singleActivation: 'Leaky ReLU',
-    lr: 0.5,
-    epochs: 300,
-    threshold: 0.5,
-    seed: 42,
-    preproc: { missing: 'M1', encoding: 'E3', scaling: 'S3' },
-  });
-
-  const [liveResA, setLiveResA] = useState<RunResult | null>(null);
-  const [liveResB, setLiveResB] = useState<RunResult | null>(null);
+  const [modelA, setModelA] = useState<RunResult | null>(null);
+  const [modelB, setModelB] = useState<RunResult | null>(null);
+  const [ranKeyA, setRanKeyA] = useState<string>('');
+  const [ranKeyB, setRanKeyB] = useState<string>('');
 
   useEffect(() => {
     Promise.all([
@@ -114,32 +152,43 @@ export const App: React.FC = () => {
       .catch((err) => setLoadError(String(err)));
   }, []);
 
-  const savedResA = useMemo(() => {
-    if (!dataset || !savedModels) return null;
-    return evaluateSavedModel(dataset, savedModels.models[savedAKey]);
-  }, [dataset, savedModels, savedAKey]);
+  const keyA = useMemo(() => slotKey(slotA), [slotA]);
+  const keyB = useMemo(() => slotKey(slotB), [slotB]);
 
-  const savedResB = useMemo(() => {
-    if (!dataset || !savedModels) return null;
-    return evaluateSavedModel(dataset, savedModels.models[savedBKey]);
-  }, [dataset, savedModels, savedBKey]);
-
-  // Run live training automatically the first time user switches to Live mode
+  // Auto-run Model A when its settings change (debounced lightly for smooth sliders)
   useEffect(() => {
-    if (mode === 'live' && dataset && (!liveResA || !liveResB)) {
-      setLiveResA(runLiveKnn(dataset, liveKnnCfg));
-      setLiveResB(runLiveNeural(dataset, liveNeuralCfg));
-    }
-  }, [mode, dataset]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!dataset || !savedModels || keyA === ranKeyA) return;
+    const delay = slotA.savedPreset ? 0 : 180;
+    const timer = window.setTimeout(() => {
+      setModelA(runSlot(dataset, savedModels, slotA));
+      setRanKeyA(keyA);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [dataset, savedModels, slotA, keyA, ranKeyA]);
 
-  const handleTrainLive = () => {
-    if (!dataset) return;
-    setLiveResA(runLiveKnn(dataset, liveKnnCfg));
-    setLiveResB(runLiveNeural(dataset, liveNeuralCfg));
+  // Auto-run Model B when its settings change
+  useEffect(() => {
+    if (!dataset || !savedModels || keyB === ranKeyB) return;
+    const delay = slotB.savedPreset ? 0 : 180;
+    const timer = window.setTimeout(() => {
+      setModelB(runSlot(dataset, savedModels, slotB));
+      setRanKeyB(keyB);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [dataset, savedModels, slotB, keyB, ranKeyB]);
+
+  const handleRunNow = () => {
+    if (!dataset || !savedModels) return;
+    setModelA(runSlot(dataset, savedModels, slotA));
+    setRanKeyA(keyA);
+    setModelB(runSlot(dataset, savedModels, slotB));
+    setRanKeyB(keyB);
   };
 
-  const modelA = mode === 'saved' ? savedResA : liveResA;
-  const modelB = mode === 'saved' ? savedResB : liveResB;
+  const applyQuickPair = (presetA: string, presetB: string) => {
+    setSlotA((prev) => applyPresetToSlot(prev, presetA));
+    setSlotB((prev) => applyPresetToSlot(prev, presetB));
+  };
 
   const disagreements = useMemo(() => {
     if (!dataset || !modelA || !modelB) return [];
@@ -200,7 +249,12 @@ export const App: React.FC = () => {
     ModelB: k.b !== null ? Number((k.b * 100).toFixed(2)) : 0,
   }));
 
-  const lossData = downsampleLoss(modelB.lossHistory);
+  const lossData = buildLossSeries(modelA.lossHistory, modelB.lossHistory);
+  const kCurveModel = modelA.kCurve ? modelA : modelB.kCurve ? modelB : null;
+  const anyLive = !slotA.savedPreset || !slotB.savedPreset;
+
+  const lastLoss = (arr?: number[]) =>
+    arr && arr.length > 0 ? arr[arr.length - 1].toFixed(4) : null;
 
   return (
     <div className="app-shell">
@@ -213,7 +267,7 @@ export const App: React.FC = () => {
           <div>
             <h1>Titanic ML Studio</h1>
             <p>
-              Configure &amp; compare from-scratch KNN and Neural Network models ·{' '}
+              Compare KNN vs. KNN, KNN vs. Feedforward/MLP, or MLP vs. Single-Layer FF ·{' '}
               <span className="mono">n={dataset.meta.counts.total_raw}</span> · split 70/15/15
             </p>
           </div>
@@ -245,25 +299,41 @@ export const App: React.FC = () => {
 
       {tab === 'compare' && (
         <div className="stack-16">
-          {/* Toolbar */}
+          {/* Toolbar: quick comparison pairs + split + manual re-run */}
           <div className="toolbar">
             <div className="toolbar-group">
-              <div className="segmented">
-                <button
-                  type="button"
-                  className={`seg-btn ${mode === 'saved' ? 'active' : ''}`}
-                  onClick={() => setMode('saved')}
-                >
-                  <Archive size={13} /> Saved Checkpoints
-                </button>
-                <button
-                  type="button"
-                  className={`seg-btn ${mode === 'live' ? 'active' : ''}`}
-                  onClick={() => setMode('live')}
-                >
-                  <Cpu size={13} /> Live Training (Browser)
-                </button>
-              </div>
+              <span style={{ fontSize: 12, color: 'var(--text-dim)', fontWeight: 500 }}>Quick pairs:</span>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => applyQuickPair('best_knn_cv', 'best_mlp_3hidden')}
+              >
+                KNN vs MLP-3
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => applyQuickPair('best_knn_cv', 'best_knn_val')}
+              >
+                KNN vs KNN (CV vs Val)
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => applyQuickPair('best_knn_cv', 'best_feedforward')}
+              >
+                KNN vs 0-Hid FF
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => applyQuickPair('best_mlp_3hidden', 'best_feedforward')}
+              >
+                MLP-3 vs 0-Hid FF
+              </button>
+            </div>
+
+            <div className="toolbar-group">
               <div className="segmented">
                 <button
                   type="button"
@@ -280,59 +350,80 @@ export const App: React.FC = () => {
                   Validation (n=105)
                 </button>
               </div>
-            </div>
-
-            <div className="toolbar-group">
-              {mode === 'live' && (
-                <button type="button" className="btn btn-primary" onClick={handleTrainLive}>
-                  <Play size={13} /> Train &amp; Compare Both
-                </button>
-              )}
+              <button type="button" className="btn btn-primary" onClick={handleRunNow}>
+                <Play size={13} /> Run Comparison
+              </button>
               <span className="pill">
-                <Database size={11} /> 100% client-side · Zero server
+                <Database size={11} /> Browser-only · Zero server
               </span>
             </div>
           </div>
 
-          {mode === 'live' && (
+          {anyLive && (
             <div className="note-box">
-              Live training runs directly in your browser using JavaScript ports of your Python models. KNN matches NumPy
-              exactly; Neural Network weights use a deterministic browser RNG (Mulberry32) instead of NumPy&apos;s PCG64, so
-              final metrics can vary slightly from the saved Colab checkpoint.
+              Every dropdown below retrains live in your browser (~150–300 ms). Saved presets load exact Colab Python
+              weights until you tweak a setting. Note: live Neural Network training uses a deterministic JS RNG
+              (Mulberry32) instead of NumPy&apos;s PCG64, so custom neural metrics can vary slightly from Python.
             </div>
           )}
 
-          {/* Side-by-side Config Cards */}
+          {/* Side-by-side Full Config Cards (ALWAYS visible) */}
           <div className="grid-2">
-            <KnnConfigCard
-              mode={mode}
-              savedKey={savedAKey}
-              onSavedKeyChange={setSavedAKey}
-              config={liveKnnCfg}
-              onChange={setLiveKnnCfg}
+            <ModelConfigCard
+              slotLabel="Model A"
+              accent="a"
+              state={slotA}
+              onChange={setSlotA}
+              copyFromLabel="B"
+              onCopyPreproc={() => {
+                const preprocB = slotB.family === 'knn' ? slotB.knn.preproc : slotB.neural.preproc;
+                setSlotA((prev) =>
+                  prev.family === 'knn'
+                    ? { ...prev, savedPreset: null, knn: { ...prev.knn, preproc: { ...preprocB } } }
+                    : { ...prev, savedPreset: null, neural: { ...prev.neural, preproc: { ...preprocB } } }
+                );
+              }}
               runtimeMs={modelA.trainTimeMs}
-              subtitle={modelA.subtitle}
+              isDirty={keyA !== ranKeyA}
+              isSavedActive={Boolean(slotA.savedPreset && SAVED_PRESET_DEFS[slotA.savedPreset])}
+              activeSubtitle={modelA.subtitle}
             />
-            <NeuralConfigCard
-              mode={mode}
-              savedKey={savedBKey}
-              onSavedKeyChange={setSavedBKey}
-              config={liveNeuralCfg}
-              onChange={setLiveNeuralCfg}
-              onSyncPreproc={() =>
-                setLiveNeuralCfg({ ...liveNeuralCfg, preproc: { ...liveKnnCfg.preproc } })
-              }
+            <ModelConfigCard
+              slotLabel="Model B"
+              accent="b"
+              state={slotB}
+              onChange={setSlotB}
+              copyFromLabel="A"
+              onCopyPreproc={() => {
+                const preprocA = slotA.family === 'knn' ? slotA.knn.preproc : slotA.neural.preproc;
+                setSlotB((prev) =>
+                  prev.family === 'knn'
+                    ? { ...prev, savedPreset: null, knn: { ...prev.knn, preproc: { ...preprocA } } }
+                    : { ...prev, savedPreset: null, neural: { ...prev.neural, preproc: { ...preprocA } } }
+                );
+              }}
               runtimeMs={modelB.trainTimeMs}
-              subtitle={modelB.subtitle}
+              isDirty={keyB !== ranKeyB}
+              isSavedActive={Boolean(slotB.savedPreset && SAVED_PRESET_DEFS[slotB.savedPreset])}
+              activeSubtitle={modelB.subtitle}
             />
           </div>
 
-          {modelB.diverged && (
+          {(modelA.diverged || modelB.diverged) && (
             <div className="note-box warn">
               <AlertTriangle size={16} />
               <span>
-                <strong>Model B diverged during training:</strong> {modelB.divergeReason}. Try lowering the learning rate
-                or switching activation/scaling.
+                {modelA.diverged && (
+                  <>
+                    <strong>Model A diverged:</strong> {modelA.divergeReason}.{' '}
+                  </>
+                )}
+                {modelB.diverged && (
+                  <>
+                    <strong>Model B diverged:</strong> {modelB.divergeReason}.{' '}
+                  </>
+                )}
+                Try lowering the learning rate or switching activation/scaling.
               </span>
             </div>
           )}
@@ -387,8 +478,8 @@ export const App: React.FC = () => {
                       formatter={(v: number) => `${v.toFixed(1)}%`}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar dataKey="ModelA" name="Model A (KNN)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="ModelB" name="Model B (Neural)" fill="#a78bfa" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="ModelA" name={`A: ${modelA.label}`} fill="#38bdf8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="ModelB" name={`B: ${modelB.label}`} fill="#a78bfa" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -402,27 +493,29 @@ export const App: React.FC = () => {
                 </div>
               </div>
               <div className="grid-2" style={{ alignItems: 'center', marginTop: 12 }}>
-                <ConfusionMatrix title="Model A (KNN)" accent="a" metrics={mA} />
-                <ConfusionMatrix title="Model B (Neural)" accent="b" metrics={mB} />
+                <ConfusionMatrix title="Model A" accent="a" metrics={mA} />
+                <ConfusionMatrix title="Model B" accent="b" metrics={mB} />
               </div>
             </div>
           </div>
 
-          {/* Diagnostic Curves (shown when live or loss history present) */}
-          {(modelA.kCurve || lossData.length > 0) && (
+          {/* Diagnostic Curves */}
+          {(kCurveModel || lossData.length > 0) && (
             <div className="grid-2">
-              {modelA.kCurve && (
-                <div className="card">
+              {kCurveModel && kCurveModel.kCurve && (
+                <div className="card" style={lossData.length === 0 ? { gridColumn: '1 / -1' } : undefined}>
                   <div className="card-head">
                     <div>
-                      <h3 className="card-title">KNN Validation K-Sweep ({modelA.preprocId})</h3>
-                      <p className="card-sub">Instant sweep across odd K = 1..25 on the validation set</p>
+                      <h3 className="card-title">
+                        KNN Validation K-Sweep ({kCurveModel === modelA ? 'Model A' : 'Model B'} · {kCurveModel.preprocId})
+                      </h3>
+                      <p className="card-sub">Live sweep across odd K = 1..25 on the validation set</p>
                     </div>
                   </div>
                   <div style={{ width: '100%', height: 220 }}>
                     <ResponsiveContainer>
                       <LineChart
-                        data={modelA.kCurve.map((p) => ({
+                        data={kCurveModel.kCurve.map((p) => ({
                           k: p.k,
                           F1: Number((p.valF1 * 100).toFixed(2)),
                           Accuracy: Number((p.valAcc * 100).toFixed(2)),
@@ -451,17 +544,21 @@ export const App: React.FC = () => {
               )}
 
               {lossData.length > 0 && (
-                <div className="card" style={!modelA.kCurve ? { gridColumn: '1 / -1' } : undefined}>
+                <div className="card" style={!kCurveModel ? { gridColumn: '1 / -1' } : undefined}>
                   <div className="card-head">
                     <div>
-                      <h3 className="card-title">Model B Training Loss Curve</h3>
+                      <h3 className="card-title">Training Loss Curve</h3>
                       <p className="card-sub">
-                        {modelB.lossLabel || 'Loss'} across {modelB.lossHistory?.length} epochs (final:{' '}
-                        <span className="mono">
-                          {modelB.lossHistory && modelB.lossHistory.length > 0
-                            ? modelB.lossHistory[modelB.lossHistory.length - 1].toFixed(4)
-                            : '—'}
-                        </span>)
+                        {modelA.lossHistory?.length ? (
+                          <span style={{ color: 'var(--model-a)', marginRight: 10 }}>
+                            A final: <span className="mono">{lastLoss(modelA.lossHistory)}</span>
+                          </span>
+                        ) : null}
+                        {modelB.lossHistory?.length ? (
+                          <span style={{ color: 'var(--model-b)' }}>
+                            B final: <span className="mono">{lastLoss(modelB.lossHistory)}</span>
+                          </span>
+                        ) : null}
                       </p>
                     </div>
                   </div>
@@ -479,14 +576,27 @@ export const App: React.FC = () => {
                             fontSize: 12,
                           }}
                         />
-                        <Line
-                          type="monotone"
-                          dataKey="loss"
-                          name={modelB.lossLabel || 'Loss'}
-                          stroke="#a78bfa"
-                          strokeWidth={2}
-                          dot={false}
-                        />
+                        <Legend wrapperStyle={{ fontSize: 12 }} />
+                        {modelA.lossHistory?.length ? (
+                          <Line
+                            type="monotone"
+                            dataKey="lossA"
+                            name={`A: ${modelA.lossLabel || 'Loss'}`}
+                            stroke="#38bdf8"
+                            strokeWidth={2}
+                            dot={false}
+                          />
+                        ) : null}
+                        {modelB.lossHistory?.length ? (
+                          <Line
+                            type="monotone"
+                            dataKey="lossB"
+                            name={`B: ${modelB.lossLabel || 'Loss'}`}
+                            stroke="#a78bfa"
+                            strokeWidth={2}
+                            dot={false}
+                          />
+                        ) : null}
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
