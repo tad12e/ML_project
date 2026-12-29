@@ -1,0 +1,120 @@
+{
+  "missing_value": {
+    "method": "M1",
+    "num_fill": {
+      "Pclass": 2.319422150882825,
+      "Age": 30.04547619047619,
+      "SibSp": 0.45746388443017655,
+      "Parch": 0.37720706260032105,
+      "Fare": 30.874003049759235
+    },
+    "cat_fill": {
+      "Sex": "male",
+      "Embarked": "S"
+    }
+  },
+  "encoding": {
+    "method": "E3",
+    "categories": {
+      "Sex": [
+        "female",
+        "male"
+      ],
+      "Embarked": [
+        "C",
+        "Q",
+        "S"
+      ]
+    },
+    "feature_names": [
+      "Pclass",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare",
+      "Sex_female",
+      "Sex_male",
+      "Embarked_C",
+      "Embarked_Q",
+      "Embarked_S"
+    ]
+  },
+  "scaling": {
+    "method": "S3",
+    "median": [
+      3.0,
+      30.04547619047619,
+      0.0,
+      0.0,
+      13.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "q25": [
+      2.0,
+      22.0,
+      0.0,
+      0.0,
+      7.8958,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "q75": [
+      3.0,
+      36.0,
+      1.0,
+      0.0,
+      30.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "iqr": [
+      1.0,
+      14.0,
+      1.0,
+      0.0,
+      22.1042,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      14.0,
+      1.0,
+      1.0,
+      22.1042,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "feature_names": [
+    "Pclass",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "Sex_female",
+    "Sex_male",
+    "Embarked_C",
+    "Embarked_Q",
+    "Embarked_S"
+  ],
+  "n_train_used": 623,
+  "n_val_used": 105,
+  "n_test_used": 105
+}

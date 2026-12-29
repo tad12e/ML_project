@@ -23,6 +23,10 @@ The project consists of three progressive stages:
 3. **Extended Class-Wise & Macro-F1 Evaluation** — [`model_experiments/notebooks/Titanic_Model_Experiments_Extended_Eval.ipynb`](model_experiments/notebooks/Titanic_Model_Experiments_Extended_Eval.ipynb)
    - Computes Class 0 (`Did not survive`), Class 1 (`Survived`), and Macro-averaged Precision, Recall, and F1 across all baseline, KNN, and Feedforward runs without retraining.
 
+4. **3-Hidden-Neuron MLP Experiment (Non-Destructive Addition)** — [`mlp_3hidden_experiment/`](mlp_3hidden_experiment/)
+   - From-scratch 1-hidden-layer neural network: `Input (10) → Hidden (3 neurons) → Output (1, Sigmoid)` (`37` trainable parameters), trained with Binary Cross-Entropy loss and exact analytical backpropagation (verified via finite-difference gradient check, `max error < 1e-6`).
+   - Searches `64` configurations (`4` activations: `tanh`, `sigmoid`, `relu`, `leaky_relu` × `4` learning rates `{0.01, 0.05, 0.1, 0.5}` × `4` epoch budgets `{300, 500, 1000, 2000}`) on `M1_E3_S3`, selected strictly on validation (`n = 105`), and compared against the untouched existing KNN and zero-hidden-layer Feedforward models.
+
 ---
 
 ## Key Held-Out Test Results (`n = 105`)
@@ -31,6 +35,7 @@ The project consists of three progressive stages:
 |---|---|---:|---:|---:|---:|---:|---:|
 | **KNN (5-Fold CV)** | `M3_E3_S2`, `manhattan`, `K=11` | **0.7714** | **0.8056** | 0.6304 | **0.7073** | **0.7599** | **0.8095** |
 | **KNN (Val-Selected)** | `M3_E3_S2`, `manhattan`, `K=3` | 0.7429 | 0.7317 | 0.6522 | 0.6897 | 0.7351 | 0.7929 |
+| **NEW MLP (3 Hidden)** | `M1_E3_S3`, `relu`, `lr=0.5`, `ep=300` | 0.7238 | 0.6977 | 0.6522 | 0.6742 | 0.7172 | 0.7859 |
 | **Feedforward (Extended)** | `M1_E3_S3`, `Leaky ReLU`, `lr=0.1`, `ep=100` | 0.7238 | 0.6889 | **0.6739** | 0.6813 | 0.7188 | 0.7623 |
 | **Feedforward (Baseline)** | `M1_E3_S3`, `Sigmoid`, `lr=0.1`, `ep=100`, `thr=0.4` | 0.6857 | 0.6182 | 0.7391 | 0.6733 | — | 0.7616 |
 
@@ -46,6 +51,11 @@ The project consists of three progressive stages:
 ├── checkpoints/                  # Per-experiment checkpoint JSONs (36 preprocessing jobs)
 ├── visualizations/               # Baseline ablation, sensitivity, training loss, and evaluation plots
 ├── presentation/                 # Baseline experiment report (experiment_report.md)
+├── mlp_3hidden_experiment/       # Standalone 3-hidden-neuron MLP (10->3->1) vs. existing KNN comparison
+│   ├── models/best_mlp_3hidden/  # Saved weights (model.npz), config.json, preprocessing_params.json
+│   ├── notebooks/                # Standalone MLP_3Hidden_Experiment.ipynb
+│   ├── results/                  # 64-config grid CSV, loss histories, predictions, comparison CSV/JSON
+│   └── visualizations/           # Training loss curves, test comparison bar chart, confusion matrices
 └── model_experiments/            # Extended KNN (Val + 5-Fold CV) & 84-config Feedforward experiments
     ├── checkpoints/              # Checkpoints for feedforward, knn_val, and knn_cv
     ├── extended_evaluation/      # Class 0, Class 1, and Macro-F1 tables & report

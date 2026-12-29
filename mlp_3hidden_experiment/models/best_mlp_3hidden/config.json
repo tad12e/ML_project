@@ -1,0 +1,73 @@
+{
+  "tag": "best_mlp_3hidden",
+  "config_id": "MLP3_relu_LR0.5_EP300",
+  "architecture": "Input(10) -> Hidden(3, relu) -> Output(1, sigmoid)",
+  "trainable_params": 37,
+  "preprocessing_id": "M1_E3_S3",
+  "hidden_neurons": 3,
+  "hidden_activation": "relu",
+  "lr": 0.5,
+  "epochs": 300,
+  "threshold": 0.5,
+  "seed": 42,
+  "final_train_bce_loss": 0.43528388274783686,
+  "n_train": 623,
+  "n_val": 105,
+  "n_test": 105,
+  "validation_metrics": {
+    "accuracy": 0.8952380952380953,
+    "precision_class_1": 0.8857142857142857,
+    "recall_class_1": 0.8157894736842105,
+    "f1_class_1": 0.8493150684931505,
+    "precision_class_0": 0.9,
+    "recall_class_0": 0.9402985074626866,
+    "f1_class_0": 0.9197080291970803,
+    "macro_precision": 0.8928571428571428,
+    "macro_recall": 0.8780439905734485,
+    "macro_f1": 0.8845115488451154,
+    "roc_auc": 0.9483503534956795,
+    "tp": 31,
+    "tn": 63,
+    "fp": 4,
+    "fn": 7,
+    "n_samples": 105,
+    "confusion_matrix": [
+      [
+        63,
+        4
+      ],
+      [
+        7,
+        31
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.7238095238095238,
+    "precision_class_1": 0.6976744186046512,
+    "recall_class_1": 0.6521739130434783,
+    "f1_class_1": 0.6741573033707865,
+    "precision_class_0": 0.7419354838709677,
+    "recall_class_0": 0.7796610169491526,
+    "f1_class_0": 0.7603305785123968,
+    "macro_precision": 0.7198049512378095,
+    "macro_recall": 0.7159174649963154,
+    "macro_f1": 0.7172439409415916,
+    "roc_auc": 0.7859248341930729,
+    "tp": 30,
+    "tn": 46,
+    "fp": 13,
+    "fn": 16,
+    "n_samples": 105,
+    "confusion_matrix": [
+      [
+        46,
+        13
+      ],
+      [
+        16,
+        30
+      ]
+    ]
+  }
+}
