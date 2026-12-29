@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Cpu,
   Database,
+  Layers,
   Play,
   Sliders,
   Sparkles,
@@ -37,8 +38,9 @@ import {
 import { ConfusionMatrix } from './components/ConfusionMatrix';
 import { ExplorerTab } from './components/ExplorerTab';
 import { PredictorTab } from './components/PredictorTab';
+import { SweepTab } from './components/SweepTab';
 
-type Tab = 'compare' | 'predict' | 'explore';
+type Tab = 'compare' | 'sweep' | 'predict' | 'explore';
 type EvalSplit = 'test' | 'val';
 
 function fmtPct(v: number | null | undefined) {
@@ -279,6 +281,13 @@ export const App: React.FC = () => {
             onClick={() => setTab('compare')}
           >
             <Sliders size={14} /> Compare &amp; Configure
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${tab === 'sweep' ? 'active' : ''}`}
+            onClick={() => setTab('sweep')}
+          >
+            <Layers size={14} /> Preprocessing Sweep
           </button>
           <button
             type="button"
@@ -683,6 +692,8 @@ export const App: React.FC = () => {
           </div>
         </div>
       )}
+
+      {tab === 'sweep' && <SweepTab dataset={dataset} />}
 
       {tab === 'predict' && <PredictorTab dataset={dataset} modelA={modelA} modelB={modelB} />}
 
