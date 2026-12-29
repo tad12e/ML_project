@@ -1,0 +1,256 @@
+{
+  "test_n": 105,
+  "test_survival_rate": 0.4380952380952381,
+  "train_raw_survival_rate": 0.38362760834670945,
+  "train_m3_survival_rate": 0.4063745019920319,
+  "models": {
+    "knn_val": {
+      "model": "KNN_VAL_manhattan_K03",
+      "counts": {
+        "tp": 30,
+        "tn": 48,
+        "fp": 11,
+        "fn": 16
+      },
+      "fp_by_sex": {
+        "female": 7,
+        "male": 4
+      },
+      "fp_by_pclass": {
+        "1": 5,
+        "2": 1,
+        "3": 5
+      },
+      "fp_mean_age": 27.363636363636363,
+      "fp_mean_fare": 45.08636363636364,
+      "fn_by_sex": {
+        "male": 13,
+        "female": 3
+      },
+      "fn_by_pclass": {
+        "1": 3,
+        "3": 13
+      },
+      "fn_mean_age": 23.6875,
+      "fn_mean_fare": 18.323956250000002,
+      "fp_passenger_ids": [
+        63,
+        200,
+        247,
+        294,
+        298,
+        397,
+        420,
+        453,
+        535,
+        672,
+        699
+      ],
+      "fn_passenger_ids": [
+        143,
+        147,
+        205,
+        262,
+        272,
+        329,
+        339,
+        371,
+        456,
+        490,
+        554,
+        608,
+        713,
+        805,
+        831,
+        870
+      ]
+    },
+    "knn_cv": {
+      "model": "KNN_CV5_manhattan_K11",
+      "counts": {
+        "tp": 29,
+        "tn": 52,
+        "fp": 7,
+        "fn": 17
+      },
+      "fp_by_sex": {
+        "female": 7
+      },
+      "fp_by_pclass": {
+        "1": 1,
+        "2": 1,
+        "3": 5
+      },
+      "fp_mean_age": 20.857142857142858,
+      "fp_mean_fare": 31.69167142857143,
+      "fn_by_sex": {
+        "male": 15,
+        "female": 2
+      },
+      "fn_by_pclass": {
+        "1": 7,
+        "3": 10
+      },
+      "fn_mean_age": 30.11764705882353,
+      "fn_mean_fare": 54.51617647058824,
+      "fp_passenger_ids": [
+        200,
+        247,
+        294,
+        298,
+        397,
+        420,
+        535
+      ],
+      "fn_passenger_ids": [
+        143,
+        147,
+        205,
+        262,
+        272,
+        329,
+        339,
+        371,
+        448,
+        456,
+        554,
+        588,
+        608,
+        680,
+        691,
+        713,
+        805
+      ]
+    },
+    "feedforward": {
+      "model": "FF_leaky_relu_LR0.1_EP100",
+      "counts": {
+        "tp": 31,
+        "tn": 45,
+        "fp": 14,
+        "fn": 15
+      },
+      "fp_by_sex": {
+        "female": 11,
+        "male": 3
+      },
+      "fp_by_pclass": {
+        "1": 4,
+        "2": 1,
+        "3": 9
+      },
+      "fp_mean_age": 21.0,
+      "fp_mean_fare": 32.66101428571428,
+      "fn_by_sex": {
+        "male": 15
+      },
+      "fn_by_pclass": {
+        "1": 5,
+        "3": 10
+      },
+      "fn_mean_age": 27.266666666666666,
+      "fn_mean_fare": 31.203606666666666,
+      "fp_passenger_ids": [
+        39,
+        41,
+        84,
+        103,
+        200,
+        247,
+        294,
+        298,
+        397,
+        420,
+        453,
+        535,
+        635,
+        643
+      ],
+      "fn_passenger_ids": [
+        147,
+        205,
+        262,
+        272,
+        339,
+        371,
+        391,
+        456,
+        490,
+        554,
+        588,
+        691,
+        713,
+        805,
+        870
+      ]
+    }
+  },
+  "disagreement": {
+    "knn_cv_correct_ff_wrong_n": 10,
+    "ff_correct_knn_cv_wrong_n": 5,
+    "both_wrong_n": 19,
+    "both_wrong_by_sex_pclass": {
+      "female_P1": 1,
+      "female_P2": 1,
+      "female_P3": 5,
+      "male_P1": 4,
+      "male_P3": 8
+    }
+  },
+  "subgroup_performance": [
+    {
+      "Sex": "female",
+      "Pclass": 1,
+      "n": 11,
+      "actual_survival_rate": 0.9090909090909091,
+      "knn_val_acc": 0.9090909090909091,
+      "knn_cv_acc": 0.9090909090909091,
+      "ff_acc": 0.9090909090909091
+    },
+    {
+      "Sex": "female",
+      "Pclass": 2,
+      "n": 13,
+      "actual_survival_rate": 0.9230769230769231,
+      "knn_val_acc": 0.9230769230769231,
+      "knn_cv_acc": 0.9230769230769231,
+      "ff_acc": 0.9230769230769231
+    },
+    {
+      "Sex": "female",
+      "Pclass": 3,
+      "n": 15,
+      "actual_survival_rate": 0.4,
+      "knn_val_acc": 0.4666666666666667,
+      "knn_cv_acc": 0.5333333333333333,
+      "ff_acc": 0.4
+    },
+    {
+      "Sex": "male",
+      "Pclass": 1,
+      "n": 19,
+      "actual_survival_rate": 0.42105263157894735,
+      "knn_val_acc": 0.631578947368421,
+      "knn_cv_acc": 0.631578947368421,
+      "ff_acc": 0.5789473684210527
+    },
+    {
+      "Sex": "male",
+      "Pclass": 2,
+      "n": 10,
+      "actual_survival_rate": 0.0,
+      "knn_val_acc": 1.0,
+      "knn_cv_acc": 1.0,
+      "ff_acc": 1.0
+    },
+    {
+      "Sex": "male",
+      "Pclass": 3,
+      "n": 37,
+      "actual_survival_rate": 0.2702702702702703,
+      "knn_val_acc": 0.7297297297297297,
+      "knn_cv_acc": 0.7837837837837838,
+      "ff_acc": 0.7297297297297297
+    }
+  ]
+}

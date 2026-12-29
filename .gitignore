@@ -1,0 +1,12 @@
+# OS / Python / Colab artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Credentials / Secrets
+.env
+kaggle.json
+*.pem
+*.key

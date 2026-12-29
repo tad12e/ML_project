@@ -1,0 +1,30 @@
+{
+  "config_id": "KNN_VAL_euclidean_K17",
+  "selection_method": "validation_set",
+  "preprocessing_id": "M3_E3_S2",
+  "distance": "euclidean",
+  "k": 17,
+  "tie_breaking": "nearest_neighbor",
+  "n_train": 502,
+  "n_val": 105,
+  "accuracy": 0.8857142857142857,
+  "precision": 0.8823529411764706,
+  "recall": 0.7894736842105263,
+  "f1": 0.8333333333333333,
+  "roc_auc": 0.9353888452474469,
+  "tp": 30,
+  "tn": 63,
+  "fp": 4,
+  "fn": 8,
+  "confusion_matrix": [
+    [
+      63,
+      4
+    ],
+    [
+      8,
+      30
+    ]
+  ],
+  "timestamp_utc": "2026-12-29T06:53:16.543507+00:00"
+}

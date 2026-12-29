@@ -1,0 +1,124 @@
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K01", "f1": 0.7, "timestamp_utc": "2026-12-29T06:53:16.393343+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K03", "f1": 0.8, "timestamp_utc": "2026-12-29T06:53:16.414166+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K05", "f1": 0.8266666666666665, "timestamp_utc": "2026-12-29T06:53:16.429464+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K07", "f1": 0.8, "timestamp_utc": "2026-12-29T06:53:16.446431+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K09", "f1": 0.8169014084507042, "timestamp_utc": "2026-12-29T06:53:16.481337+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K11", "f1": 0.8333333333333333, "timestamp_utc": "2026-12-29T06:53:16.496430+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K13", "f1": 0.8333333333333333, "timestamp_utc": "2026-12-29T06:53:16.513091+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K15", "f1": 0.8571428571428572, "timestamp_utc": "2026-12-29T06:53:16.528313+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K17", "f1": 0.8333333333333333, "timestamp_utc": "2026-12-29T06:53:16.543507+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_euclidean_K19", "f1": 0.782608695652174, "timestamp_utc": "2026-12-29T06:53:16.556490+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K01", "f1": 0.7088607594936709, "timestamp_utc": "2026-12-29T06:53:16.579177+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K03", "f1": 0.868421052631579, "timestamp_utc": "2026-12-29T06:53:16.593994+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K05", "f1": 0.8219178082191781, "timestamp_utc": "2026-12-29T06:53:16.611759+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K07", "f1": 0.8378378378378377, "timestamp_utc": "2026-12-29T06:53:16.667321+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K09", "f1": 0.8285714285714286, "timestamp_utc": "2026-12-29T06:53:16.684571+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K11", "f1": 0.8285714285714286, "timestamp_utc": "2026-12-29T06:53:16.700383+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K13", "f1": 0.8115942028985507, "timestamp_utc": "2026-12-29T06:53:16.716281+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K15", "f1": 0.8235294117647058, "timestamp_utc": "2026-12-29T06:53:16.731747+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K17", "f1": 0.8285714285714286, "timestamp_utc": "2026-12-29T06:53:16.749307+00:00"}
+{"phase": "1_knn_val", "config_id": "KNN_VAL_manhattan_K19", "f1": 0.8285714285714286, "timestamp_utc": "2026-12-29T06:53:16.768041+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K01", "mean_f1": 0.6761007077190285, "timestamp_utc": "2026-12-29T06:53:16.899166+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K03", "mean_f1": 0.719012550191764, "timestamp_utc": "2026-12-29T06:53:16.920507+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K05", "mean_f1": 0.7176767777972597, "timestamp_utc": "2026-12-29T06:53:16.956554+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K07", "mean_f1": 0.7105984138428262, "timestamp_utc": "2026-12-29T06:53:16.976074+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K09", "mean_f1": 0.7316713840810227, "timestamp_utc": "2026-12-29T06:53:16.993303+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K11", "mean_f1": 0.7265710325710326, "timestamp_utc": "2026-12-29T06:53:17.010832+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K13", "mean_f1": 0.7239251193589092, "timestamp_utc": "2026-12-29T06:53:17.031235+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K15", "mean_f1": 0.728902663370019, "timestamp_utc": "2026-12-29T06:53:17.048636+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K17", "mean_f1": 0.7139017944081235, "timestamp_utc": "2026-12-29T06:53:17.067718+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_euclidean_K19", "mean_f1": 0.7133957400624067, "timestamp_utc": "2026-12-29T06:53:17.085451+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K01", "mean_f1": 0.6793105842622384, "timestamp_utc": "2026-12-29T06:53:17.101695+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K03", "mean_f1": 0.7235289160988776, "timestamp_utc": "2026-12-29T06:53:17.119028+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K05", "mean_f1": 0.7116371748293933, "timestamp_utc": "2026-12-29T06:53:17.154536+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K07", "mean_f1": 0.707548774398654, "timestamp_utc": "2026-12-29T06:53:17.171209+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K09", "mean_f1": 0.733708568107531, "timestamp_utc": "2026-12-29T06:53:17.188177+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K11", "mean_f1": 0.7378190346982507, "timestamp_utc": "2026-12-29T06:53:17.204378+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K13", "mean_f1": 0.7377777777777779, "timestamp_utc": "2026-12-29T06:53:17.220299+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K15", "mean_f1": 0.7315482789339629, "timestamp_utc": "2026-12-29T06:53:17.236636+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K17", "mean_f1": 0.7245628067044804, "timestamp_utc": "2026-12-29T06:53:17.251619+00:00"}
+{"phase": "1_knn_cv5", "config_id": "KNN_CV5_manhattan_K19", "mean_f1": 0.7220667617084091, "timestamp_utc": "2026-12-29T06:53:17.268309+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.001_EP100", "val_f1": 0.8157894736842104, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:52.298175+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.001_EP300", "val_f1": 0.7499999999999999, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.318694+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.001_EP500", "val_f1": 0.8275862068965517, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.340466+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.01_EP100", "val_f1": 0.4814814814814815, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.415249+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.01_EP300", "val_f1": 0.8433734939759038, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.429414+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.01_EP500", "val_f1": 0.6562500000000001, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.444712+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.1_EP100", "val_f1": 0.7578947368421052, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.521365+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.1_EP300", "val_f1": 0.7246376811594202, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.569795+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.1_EP500", "val_f1": 0.6379310344827586, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.595033+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.5_EP100", "val_f1": 0.8235294117647057, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.672851+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.5_EP300", "val_f1": 0.7631578947368421, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.688501+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_step_LR0.5_EP500", "val_f1": 0.7872340425531915, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:52.704583+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.001_EP100", "val_f1": 0.4883720930232558, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:52.836436+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.001_EP300", "val_f1": 0.7472527472527473, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:52.852431+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.001_EP500", "val_f1": 0.7764705882352942, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:52.877455+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.01_EP100", "val_f1": 0.7848101265822786, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:52.992544+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.01_EP300", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.011221+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.01_EP500", "val_f1": 0.7397260273972601, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.041743+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.1_EP100", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.155949+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.1_EP300", "val_f1": 0.8157894736842104, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.171459+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.1_EP500", "val_f1": 0.8, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:53.187087+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.5_EP100", "val_f1": 0.8, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.305885+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.5_EP300", "val_f1": 0.8266666666666665, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:53.324059+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_sigmoid_LR0.5_EP500", "val_f1": 0.8378378378378377, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:53.346321+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.001_EP100", "val_f1": 0.7710843373493975, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.426982+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.001_EP300", "val_f1": 0.7837837837837838, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.451313+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.001_EP500", "val_f1": 0.7499999999999999, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.487728+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.01_EP100", "val_f1": 0.7397260273972601, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.585725+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.01_EP300", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.603302+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.01_EP500", "val_f1": 0.7671232876712328, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.623365+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.1_EP100", "val_f1": 0.7945205479452055, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.704054+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.1_EP300", "val_f1": 0.8169014084507042, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:53.723423+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.1_EP500", "val_f1": 0.8493150684931505, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:53.740273+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.5_EP100", "val_f1": 0.8051948051948051, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:53.826307+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.5_EP300", "val_f1": 0.8157894736842104, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:53.864252+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_tanh_LR0.5_EP500", "val_f1": 0.8157894736842104, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:53.914979+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.001_EP100", "val_f1": 0.7710843373493975, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:53.994466+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.001_EP300", "val_f1": 0.7671232876712328, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.016062+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.001_EP500", "val_f1": 0.7605633802816901, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.039152+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.01_EP100", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.119439+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.01_EP300", "val_f1": 0.7894736842105263, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.139932+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.01_EP500", "val_f1": 0.8, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.155717+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.1_EP100", "val_f1": 0.8157894736842104, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.222387+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.1_EP300", "val_f1": 0.8157894736842104, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.243532+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.1_EP500", "val_f1": 0.8157894736842104, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.264666+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.5_EP100", "val_f1": 0.0, "convergence_status": "diverged_overflow", "timestamp_utc": "2026-12-29T06:53:54.302655+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.5_EP300", "val_f1": 0.0, "convergence_status": "diverged_overflow", "timestamp_utc": "2026-12-29T06:53:54.319907+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_linear_LR0.5_EP500", "val_f1": 0.0, "convergence_status": "diverged_overflow", "timestamp_utc": "2026-12-29T06:53:54.333417+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.001_EP100", "val_f1": 0.5314685314685315, "convergence_status": "collapsed_single_class", "timestamp_utc": "2026-12-29T06:53:54.401394+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.001_EP300", "val_f1": 0.5314685314685315, "convergence_status": "collapsed_single_class", "timestamp_utc": "2026-12-29T06:53:54.416656+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.001_EP500", "val_f1": 0.5314685314685315, "convergence_status": "collapsed_single_class", "timestamp_utc": "2026-12-29T06:53:54.431822+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.01_EP100", "val_f1": 0.5314685314685315, "convergence_status": "collapsed_single_class", "timestamp_utc": "2026-12-29T06:53:54.500309+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.01_EP300", "val_f1": 0.5428571428571428, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.515490+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.01_EP500", "val_f1": 0.5507246376811594, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.530767+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.1_EP100", "val_f1": 0.5588235294117647, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.605027+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.1_EP300", "val_f1": 0.5588235294117647, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.639690+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.1_EP500", "val_f1": 0.5588235294117647, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.654898+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.5_EP100", "val_f1": 0.6597938144329897, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.724878+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.5_EP300", "val_f1": 0.5753424657534247, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.739150+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_relu_LR0.5_EP500", "val_f1": 0.782608695652174, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.755986+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.001_EP100", "val_f1": 0.11764705882352941, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:54.841952+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.001_EP300", "val_f1": 0.6981132075471699, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.857058+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.001_EP500", "val_f1": 0.6915887850467289, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.882304+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.01_EP100", "val_f1": 0.74, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:54.991188+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.01_EP300", "val_f1": 0.8333333333333333, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.012762+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.01_EP500", "val_f1": 0.8292682926829269, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.049491+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.1_EP100", "val_f1": 0.8717948717948718, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.133843+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.1_EP300", "val_f1": 0.8219178082191781, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.150181+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.1_EP500", "val_f1": 0.8333333333333333, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.167441+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.5_EP100", "val_f1": 0.423076923076923, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.251861+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.5_EP300", "val_f1": 0.746268656716418, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.269399+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_leaky_relu_LR0.5_EP500", "val_f1": 0.746268656716418, "convergence_status": "oscillating_or_unstable", "timestamp_utc": "2026-12-29T06:53:55.286161+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.001_EP100", "val_f1": 0.7710843373493975, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.365353+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.001_EP300", "val_f1": 0.7733333333333334, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.383590+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.001_EP500", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.412210+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.01_EP100", "val_f1": 0.7397260273972601, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.520592+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.01_EP300", "val_f1": 0.7397260273972601, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.544228+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.01_EP500", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.559825+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.1_EP100", "val_f1": 0.7567567567567567, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.638752+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.1_EP300", "val_f1": 0.7887323943661972, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.653378+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.1_EP500", "val_f1": 0.782608695652174, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.667844+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.5_EP100", "val_f1": 0.782608695652174, "convergence_status": "decreasing_not_converged", "timestamp_utc": "2026-12-29T06:53:55.745752+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.5_EP300", "val_f1": 0.7999999999999999, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.759966+00:00"}
+{"phase": "2_feedforward", "config_id": "FF_softsign_LR0.5_EP500", "val_f1": 0.7999999999999999, "convergence_status": "converged", "timestamp_utc": "2026-12-29T06:53:55.774186+00:00"}

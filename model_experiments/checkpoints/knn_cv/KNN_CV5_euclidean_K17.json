@@ -1,0 +1,162 @@
+{
+  "config_id": "KNN_CV5_euclidean_K17",
+  "selection_method": "stratified_5fold_cv",
+  "preprocessing_id": "M3_E3_S2",
+  "distance": "euclidean",
+  "k": 17,
+  "tie_breaking": "nearest_neighbor",
+  "n_folds": 5,
+  "mean_accuracy": 0.792930693069307,
+  "std_accuracy": 0.04591901592934264,
+  "mean_precision": 0.8037326396058319,
+  "std_precision": 0.029564333389369087,
+  "mean_recall": 0.6479268292682926,
+  "std_recall": 0.11610018699633079,
+  "mean_f1": 0.7139017944081235,
+  "std_f1": 0.07638314565285696,
+  "mean_roc_auc": 0.8481623088052915,
+  "std_roc_auc": 0.055597699470546026,
+  "folds": [
+    {
+      "config_id": "KNN_CV5_euclidean_K17",
+      "preprocessing_id": "M3_E3_S2",
+      "distance": "euclidean",
+      "k": 17,
+      "fold": 1,
+      "n_train_fold": 401,
+      "n_val_fold": 101,
+      "accuracy": 0.7722772277227723,
+      "precision": 0.8214285714285714,
+      "recall": 0.5609756097560976,
+      "f1": 0.6666666666666667,
+      "roc_auc": 0.7827235772357723,
+      "tp": 23,
+      "tn": 55,
+      "fp": 5,
+      "fn": 18,
+      "confusion_matrix": [
+        [
+          55,
+          5
+        ],
+        [
+          18,
+          23
+        ]
+      ]
+    },
+    {
+      "config_id": "KNN_CV5_euclidean_K17",
+      "preprocessing_id": "M3_E3_S2",
+      "distance": "euclidean",
+      "k": 17,
+      "fold": 2,
+      "n_train_fold": 401,
+      "n_val_fold": 101,
+      "accuracy": 0.7623762376237624,
+      "precision": 0.7931034482758621,
+      "recall": 0.5609756097560976,
+      "f1": 0.6571428571428573,
+      "roc_auc": 0.8432926829268292,
+      "tp": 23,
+      "tn": 54,
+      "fp": 6,
+      "fn": 18,
+      "confusion_matrix": [
+        [
+          54,
+          6
+        ],
+        [
+          18,
+          23
+        ]
+      ]
+    },
+    {
+      "config_id": "KNN_CV5_euclidean_K17",
+      "preprocessing_id": "M3_E3_S2",
+      "distance": "euclidean",
+      "k": 17,
+      "fold": 3,
+      "n_train_fold": 402,
+      "n_val_fold": 100,
+      "accuracy": 0.87,
+      "precision": 0.8461538461538461,
+      "recall": 0.825,
+      "f1": 0.8354430379746836,
+      "roc_auc": 0.9310416666666667,
+      "tp": 33,
+      "tn": 54,
+      "fp": 6,
+      "fn": 7,
+      "confusion_matrix": [
+        [
+          54,
+          6
+        ],
+        [
+          7,
+          33
+        ]
+      ]
+    },
+    {
+      "config_id": "KNN_CV5_euclidean_K17",
+      "preprocessing_id": "M3_E3_S2",
+      "distance": "euclidean",
+      "k": 17,
+      "fold": 4,
+      "n_train_fold": 402,
+      "n_val_fold": 100,
+      "accuracy": 0.76,
+      "precision": 0.7741935483870968,
+      "recall": 0.5853658536585366,
+      "f1": 0.6666666666666666,
+      "roc_auc": 0.8183133526250517,
+      "tp": 24,
+      "tn": 52,
+      "fp": 7,
+      "fn": 17,
+      "confusion_matrix": [
+        [
+          52,
+          7
+        ],
+        [
+          17,
+          24
+        ]
+      ]
+    },
+    {
+      "config_id": "KNN_CV5_euclidean_K17",
+      "preprocessing_id": "M3_E3_S2",
+      "distance": "euclidean",
+      "k": 17,
+      "fold": 5,
+      "n_train_fold": 402,
+      "n_val_fold": 100,
+      "accuracy": 0.8,
+      "precision": 0.7837837837837838,
+      "recall": 0.7073170731707317,
+      "f1": 0.7435897435897435,
+      "roc_auc": 0.8654402645721373,
+      "tp": 29,
+      "tn": 51,
+      "fp": 8,
+      "fn": 12,
+      "confusion_matrix": [
+        [
+          51,
+          8
+        ],
+        [
+          12,
+          29
+        ]
+      ]
+    }
+  ],
+  "timestamp_utc": "2026-12-29T06:53:17.067718+00:00"
+}

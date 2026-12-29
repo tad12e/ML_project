@@ -1,0 +1,48 @@
+{
+  "config_id": "FF_linear_LR0.5_EP100",
+  "preprocessing_id": "M1_E3_S3",
+  "activation": "Linear",
+  "lr": 0.5,
+  "epochs": 100,
+  "loss_function": "MSE on signed targets {-1, +1}",
+  "decision_threshold": "output >= 0 -> 1",
+  "output_type": "unbounded_score",
+  "differentiable": true,
+  "initial_train_loss": 1.0238563774952345,
+  "final_train_loss": null,
+  "min_train_loss": 1.0238563774952345,
+  "val_accuracy": 0.0,
+  "val_precision": 0.0,
+  "val_recall": 0.0,
+  "val_f1": 0.0,
+  "val_roc_auc": null,
+  "tp": 0,
+  "tn": 0,
+  "fp": 0,
+  "fn": 0,
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "pred_pos_rate": null,
+  "collapsed_single_class": false,
+  "low_class_recall_flag": true,
+  "convergence_status": "diverged_overflow",
+  "error_note": "Overflow/divergence at epoch 8 (loss=688263030.2860066)",
+  "loss_history": [
+    1.0238563774952345,
+    1.7843640392741047,
+    30.863304391342012,
+    894.8752953405991,
+    26487.619428289257,
+    784525.763436775,
+    23237033.015725117
+  ],
+  "timestamp_utc": "2026-12-29T06:53:54.302655+00:00"
+}

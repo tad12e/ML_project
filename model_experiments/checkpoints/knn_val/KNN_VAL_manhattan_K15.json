@@ -1,0 +1,30 @@
+{
+  "config_id": "KNN_VAL_manhattan_K15",
+  "selection_method": "validation_set",
+  "preprocessing_id": "M3_E3_S2",
+  "distance": "manhattan",
+  "k": 15,
+  "tie_breaking": "nearest_neighbor",
+  "n_train": 502,
+  "n_val": 105,
+  "accuracy": 0.8857142857142857,
+  "precision": 0.9333333333333333,
+  "recall": 0.7368421052631579,
+  "f1": 0.8235294117647058,
+  "roc_auc": 0.9314611154752553,
+  "tp": 28,
+  "tn": 65,
+  "fp": 2,
+  "fn": 10,
+  "confusion_matrix": [
+    [
+      65,
+      2
+    ],
+    [
+      10,
+      28
+    ]
+  ],
+  "timestamp_utc": "2026-12-29T06:53:16.731747+00:00"
+}

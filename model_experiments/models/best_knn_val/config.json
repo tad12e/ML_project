@@ -1,0 +1,35 @@
+{
+  "tag": "best_knn_val",
+  "config_id": "KNN_VAL_manhattan_K03",
+  "preprocessing_id": "M3_E3_S2",
+  "distance": "manhattan",
+  "k": 3,
+  "tie_breaking": "nearest_neighbor",
+  "n_train": 502,
+  "n_val": 105,
+  "n_test": 105,
+  "validation_metrics": {
+    "accuracy": 0.9047619047619048,
+    "precision": 0.868421052631579,
+    "recall": 0.868421052631579,
+    "f1": 0.868421052631579,
+    "tp": 33,
+    "tn": 62,
+    "fp": 5,
+    "fn": 5,
+    "n_samples": 105,
+    "roc_auc": 0.9118224666142969
+  },
+  "test_metrics": {
+    "accuracy": 0.7428571428571429,
+    "precision": 0.7317073170731707,
+    "recall": 0.6521739130434783,
+    "f1": 0.6896551724137931,
+    "tp": 30,
+    "tn": 48,
+    "fp": 11,
+    "fn": 16,
+    "n_samples": 105,
+    "roc_auc": 0.7929255711127488
+  }
+}

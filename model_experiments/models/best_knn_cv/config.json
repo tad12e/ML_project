@@ -1,0 +1,35 @@
+{
+  "tag": "best_knn_cv",
+  "config_id": "KNN_CV5_manhattan_K11",
+  "preprocessing_id": "M3_E3_S2",
+  "distance": "manhattan",
+  "k": 11,
+  "tie_breaking": "nearest_neighbor",
+  "n_train": 502,
+  "n_val": 105,
+  "n_test": 105,
+  "validation_metrics": {
+    "accuracy": 0.8857142857142857,
+    "precision": 0.90625,
+    "recall": 0.7631578947368421,
+    "f1": 0.8285714285714286,
+    "tp": 29,
+    "tn": 64,
+    "fp": 3,
+    "fn": 9,
+    "n_samples": 105,
+    "roc_auc": 0.9418695993715632
+  },
+  "test_metrics": {
+    "accuracy": 0.7714285714285715,
+    "precision": 0.8055555555555556,
+    "recall": 0.6304347826086957,
+    "f1": 0.7073170731707318,
+    "tp": 29,
+    "tn": 52,
+    "fp": 7,
+    "fn": 17,
+    "n_samples": 105,
+    "roc_auc": 0.8095062638172439
+  }
+}
