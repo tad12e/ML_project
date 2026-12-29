@@ -39,10 +39,12 @@ export interface PreprocConfig {
 }
 
 export type KnnMetric = 'euclidean' | 'manhattan';
+export type KSelectionMethod = 'manual' | 'val' | 'cv5';
 
 export interface KnnConfig {
   k: number;
   metric: KnnMetric;
+  kMethod?: KSelectionMethod;
   preproc: PreprocConfig;
 }
 
@@ -142,7 +144,9 @@ export interface RunResult {
   diverged?: boolean;
   divergeReason?: string | null;
   supportsScore: boolean;
-  kCurve?: Array<{ k: number; valF1: number; valAcc: number; valAuc: number | null }>;
+  kCurve?: Array<{ k: number; valF1: number; valAcc: number; valAuc: number | null; cvF1?: number; cvAcc?: number }>;
+  selectedK?: number;
+  kMethodUsed?: KSelectionMethod;
   predictOne: (passenger: PassengerInput) => { pred: number; score: number | null; isProb: boolean };
 }
 

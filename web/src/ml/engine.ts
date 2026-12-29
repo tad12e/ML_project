@@ -3,6 +3,7 @@ import {
   EncodingMethod,
   KnnConfig,
   KnnMetric,
+  KSelectionMethod,
   Metrics,
   MissingMethod,
   NeuralConfig,
@@ -560,6 +561,43 @@ function knnVoteFromSorted(sortedLabels: number[], k: number): { pred: number; p
   return { pred, prob: votes1 / effK };
 }
 
+// Deterministic stratified K-fold split (uniform Fisher-Yates shuffle)
+function stratifiedKFolds(rows: TitanicRow[], nFolds: number, seed = 42): Array<{ train: TitanicRow[]; val: TitanicRow[] }> {
+  const pos = rows.filter((r) => r.Survived === 1);
+  const neg = rows.filter((r) => r.Survived === 0);
+
+  let s = seed >>> 0;
+  const rand = () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const uniformShuffle = <T,>(arr: T[]) => {
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  };
+
+  const posS = uniformShuffle(pos);
+  const negS = uniformShuffle(neg);
+  const foldBuckets: TitanicRow[][] = Array.from({ length: nFolds }, () => []);
+  posS.forEach((r, i) => foldBuckets[i % nFolds].push(r));
+  negS.forEach((r, i) => foldBuckets[i % nFolds].push(r));
+
+  return foldBuckets.map((valRows, fIdx) => ({
+    val: valRows.sort((a, b) => a.PassengerId - b.PassengerId),
+    train: foldBuckets
+      .flatMap((b, j) => (j === fIdx ? [] : b))
+      .sort((a, b) => a.PassengerId - b.PassengerId),
+  }));
+}
+
 export function runLiveKnn(dataset: DatasetPayload, cfg: KnnConfig): RunResult {
   const t0 = performance.now();
   const { trainRows, valRows, testRows } = getSplits(dataset);
@@ -570,38 +608,114 @@ export function runLiveKnn(dataset: DatasetPayload, cfg: KnnConfig): RunResult {
     cfg.preproc
   );
 
+  const kMethod: KSelectionMethod = cfg.kMethod || 'manual';
+  const kCandidates = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25].filter((k) => k <= Xtrain.length);
+  const autoCandidates = kCandidates.filter((k) => k <= 19);
+
   const valSorted = Xval.map((x) => knnPredictRowSortedLabels(x, Xtrain, yTrain, cfg.metric));
   const testSorted = Xtest.map((x) => knnPredictRowSortedLabels(x, Xtrain, yTrain, cfg.metric));
 
-  const valRes = valSorted.map((s) => knnVoteFromSorted(s, cfg.k));
-  const testRes = testSorted.map((s) => knnVoteFromSorted(s, cfg.k));
+  // Optional 5-fold stratified CV inside training rows (strictly no leakage)
+  const cvMap = new Map<number, { cvF1: number; cvAcc: number }>();
+  if (kMethod === 'cv5') {
+    const cvBaseRows = cfg.preproc.missing === 'M3' ? trainRows.filter(isRowComplete) : trainRows;
+    const folds = stratifiedKFolds(cvBaseRows, 5, 42);
+    const foldData = folds.map((fold) => {
+      const mFit = applyMissingFit(fold.train, cfg.preproc.missing);
+      const valImp = applyMissingTransform(fold.val, mFit.params);
+      const eFit = applyEncodingFit(mFit.rows, cfg.preproc.encoding);
+      const valEnc = applyEncodingTransform(valImp, eFit.params);
+      const sFit = applyScalingFit(eFit.X, cfg.preproc.scaling);
+      const XfVal = applyScalingTransform(valEnc, sFit.params);
+      const yfTr = mFit.rows.map((r) => r.Survived!);
+      const yfVal = valImp.map((r) => r.Survived!);
+      const sorted = XfVal.map((x) => knnPredictRowSortedLabels(x, sFit.X, yfTr, cfg.metric));
+      return { sorted, yfVal, maxK: sFit.X.length };
+    });
+
+    for (const k of autoCandidates) {
+      let f1Sum = 0;
+      let accSum = 0;
+      let count = 0;
+      for (const fd of foldData) {
+        if (k > fd.maxK) continue;
+        const vr = fd.sorted.map((s) => knnVoteFromSorted(s, k));
+        const m = computeMetrics(
+          fd.yfVal,
+          vr.map((r) => r.pred),
+          vr.map((r) => r.prob)
+        );
+        f1Sum += m.f1_c1;
+        accSum += m.accuracy;
+        count += 1;
+      }
+      if (count > 0) {
+        cvMap.set(k, { cvF1: f1Sum / count, cvAcc: accSum / count });
+      }
+    }
+  }
+
+  // Validation K sweep curve
+  const kCurve = kCandidates.map((k) => {
+    const vr = valSorted.map((s) => knnVoteFromSorted(s, k));
+    const m = computeMetrics(
+      yVal,
+      vr.map((r) => r.pred),
+      vr.map((r) => r.prob)
+    );
+    const cv = cvMap.get(k);
+    return {
+      k,
+      valF1: m.f1_c1,
+      valAcc: m.accuracy,
+      valAuc: m.roc_auc,
+      cvF1: cv?.cvF1,
+      cvAcc: cv?.cvAcc,
+    };
+  });
+
+  // Choose K based on selected method
+  let chosenK = cfg.k;
+  if (kMethod === 'val' && autoCandidates.length > 0) {
+    const pool = kCurve.filter((p) => p.k <= 19);
+    const best = pool.reduce((b, c) =>
+      c.valF1 > b.valF1 + 1e-12 || (Math.abs(c.valF1 - b.valF1) <= 1e-12 && c.valAcc > b.valAcc)
+        ? c
+        : b
+    );
+    chosenK = best.k;
+  } else if (kMethod === 'cv5' && cvMap.size > 0) {
+    const pool = kCurve.filter((p) => p.cvF1 !== undefined);
+    const best = pool.reduce((b, c) =>
+      (c.cvF1 ?? -1) > (b.cvF1 ?? -1) + 1e-12 ||
+      (Math.abs((c.cvF1 ?? -1) - (b.cvF1 ?? -1)) <= 1e-12 && (c.cvAcc ?? -1) > (b.cvAcc ?? -1))
+        ? c
+        : b
+    );
+    chosenK = best.k;
+  }
+
+  const valRes = valSorted.map((s) => knnVoteFromSorted(s, chosenK));
+  const testRes = testSorted.map((s) => knnVoteFromSorted(s, chosenK));
 
   const valPreds = valRes.map((r) => r.pred);
   const valScores = valRes.map((r) => r.prob);
   const testPreds = testRes.map((r) => r.pred);
   const testScores = testRes.map((r) => r.prob);
 
-  // K sweep curve (1..25 odd) for instant visual tuning
-  const kCandidates = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25];
-  const kCurve = kCandidates
-    .filter((k) => k <= Xtrain.length)
-    .map((k) => {
-      const vr = valSorted.map((s) => knnVoteFromSorted(s, k));
-      const m = computeMetrics(
-        yVal,
-        vr.map((r) => r.pred),
-        vr.map((r) => r.prob)
-      );
-      return { k, valF1: m.f1_c1, valAcc: m.accuracy, valAuc: m.roc_auc };
-    });
-
   const elapsed = performance.now() - t0;
   const pId = preprocIdOf(cfg.preproc);
+  const methodTag =
+    kMethod === 'cv5'
+      ? 'Auto 5-Fold CV'
+      : kMethod === 'val'
+        ? 'Auto Val Set'
+        : 'Manual K';
 
   return {
-    id: `live_knn_${cfg.metric}_K${cfg.k}_${pId}`,
-    label: `KNN (K=${cfg.k}, ${cfg.metric === 'manhattan' ? 'Manhattan' : 'Euclidean'})`,
-    subtitle: `Live · ${pId} · ${preproc.feature_names.length} features`,
+    id: `live_knn_${kMethod}_${cfg.metric}_K${chosenK}_${pId}`,
+    label: `KNN (K=${chosenK}, ${cfg.metric === 'manhattan' ? 'Manhattan' : 'Euclidean'})`,
+    subtitle: `Live · ${methodTag} · ${pId} · ${preproc.feature_names.length} features`,
     family: 'knn',
     mode: 'live',
     preprocId: pId,
@@ -618,10 +732,12 @@ export function runLiveKnn(dataset: DatasetPayload, cfg: KnnConfig): RunResult {
     testScores,
     supportsScore: true,
     kCurve,
+    selectedK: chosenK,
+    kMethodUsed: kMethod,
     predictOne: (passenger) => {
       const [x] = transformWithSavedPreproc([passenger], preproc);
       const sorted = knnPredictRowSortedLabels(x, Xtrain, yTrain, cfg.metric);
-      const v = knnVoteFromSorted(sorted, cfg.k);
+      const v = knnVoteFromSorted(sorted, chosenK);
       return { pred: v.pred, score: v.prob, isProb: true };
     },
   };

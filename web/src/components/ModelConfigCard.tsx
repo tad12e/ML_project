@@ -3,6 +3,7 @@ import { Archive, Cpu, Link2 } from 'lucide-react';
 import {
   EncodingMethod,
   KnnConfig,
+  KSelectionMethod,
   MissingMethod,
   MlpActivation,
   NeuralConfig,
@@ -128,6 +129,7 @@ export const ModelConfigCard: React.FC<{
   isDirty?: boolean;
   isSavedActive?: boolean;
   activeSubtitle?: string;
+  resolvedK?: number;
 }> = ({
   slotLabel,
   accent,
@@ -139,6 +141,7 @@ export const ModelConfigCard: React.FC<{
   isDirty,
   isSavedActive,
   activeSubtitle,
+  resolvedK,
 }) => {
   const currentPreproc: PreprocConfig = state.family === 'knn' ? state.knn.preproc : state.neural.preproc;
 
@@ -245,21 +248,23 @@ export const ModelConfigCard: React.FC<{
 
       {state.family === 'knn' ? (
         <div className="form-grid">
-          <div className={`field ${accent === 'b' ? 'b-range' : ''}`}>
-            <label>
-              <span>Neighbors (K)</span>
-              <span className="mono" style={{ color: `var(--model-${accent})` }}>
-                K = {state.knn.k}
-              </span>
-            </label>
-            <input
-              type="range"
-              min={1}
-              max={25}
-              step={2}
-              value={state.knn.k}
-              onChange={(e) => updateKnn({ k: Number(e.target.value) })}
-            />
+          <div className="field">
+            <label>K Selection Method</label>
+            <select
+              value={state.knn.kMethod || 'manual'}
+              onChange={(e) => updateKnn({ kMethod: e.target.value as KSelectionMethod })}
+            >
+              <option value="manual">Manual K (use slider)</option>
+              <option value="val">Auto — Validation Set (K=1..19)</option>
+              <option value="cv5">Auto — Stratified 5-Fold CV (K=1..19)</option>
+            </select>
+            <span className="field-hint">
+              {(state.knn.kMethod || 'manual') === 'manual'
+                ? 'Directly set K using the slider.'
+                : (state.knn.kMethod || 'manual') === 'val'
+                  ? 'Picks odd K with best single-validation F1.'
+                  : 'Picks odd K with best mean 5-fold CV F1 (no leakage).'}
+            </span>
           </div>
           <div className="field">
             <label>Distance Metric</label>
@@ -270,6 +275,28 @@ export const ModelConfigCard: React.FC<{
               <option value="manhattan">Manhattan (L1)</option>
               <option value="euclidean">Euclidean (L2)</option>
             </select>
+          </div>
+          <div className={`field full ${accent === 'b' ? 'b-range' : ''}`}>
+            <label>
+              <span>
+                {(state.knn.kMethod || 'manual') === 'manual'
+                  ? 'Neighbors (K)'
+                  : `Neighbors (K) — Auto picked K = ${resolvedK ?? state.knn.k}`}
+              </span>
+              <span className="mono" style={{ color: `var(--model-${accent})` }}>
+                K = {(state.knn.kMethod || 'manual') === 'manual' ? state.knn.k : resolvedK ?? state.knn.k}
+              </span>
+            </label>
+            <input
+              type="range"
+              min={1}
+              max={25}
+              step={2}
+              disabled={(state.knn.kMethod || 'manual') !== 'manual'}
+              value={(state.knn.kMethod || 'manual') === 'manual' ? state.knn.k : resolvedK ?? state.knn.k}
+              onChange={(e) => updateKnn({ k: Number(e.target.value), kMethod: 'manual' })}
+              style={{ opacity: (state.knn.kMethod || 'manual') === 'manual' ? 1 : 0.45 }}
+            />
           </div>
         </div>
       ) : (

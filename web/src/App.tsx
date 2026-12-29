@@ -396,6 +396,7 @@ export const App: React.FC = () => {
               isDirty={keyA !== ranKeyA}
               isSavedActive={Boolean(slotA.savedPreset && SAVED_PRESET_DEFS[slotA.savedPreset])}
               activeSubtitle={modelA.subtitle}
+              resolvedK={modelA.selectedK}
             />
             <ModelConfigCard
               slotLabel="Model B"
@@ -415,6 +416,7 @@ export const App: React.FC = () => {
               isDirty={keyB !== ranKeyB}
               isSavedActive={Boolean(slotB.savedPreset && SAVED_PRESET_DEFS[slotB.savedPreset])}
               activeSubtitle={modelB.subtitle}
+              resolvedK={modelB.selectedK}
             />
           </div>
 
@@ -516,9 +518,13 @@ export const App: React.FC = () => {
                   <div className="card-head">
                     <div>
                       <h3 className="card-title">
-                        KNN Validation K-Sweep ({kCurveModel === modelA ? 'Model A' : 'Model B'} · {kCurveModel.preprocId})
+                        KNN K-Sweep ({kCurveModel === modelA ? 'Model A' : 'Model B'} · {kCurveModel.preprocId})
                       </h3>
-                      <p className="card-sub">Live sweep across odd K = 1..25 on the validation set</p>
+                      <p className="card-sub">
+                        {kCurveModel.kCurve.some((p) => p.cvF1 !== undefined)
+                          ? 'Validation Accuracy/F1 vs. Stratified 5-Fold CV Mean F1 (K = 1..19)'
+                          : 'Live sweep across odd K = 1..25 on the validation set'}
+                      </p>
                     </div>
                   </div>
                   <div style={{ width: '100%', height: 220 }}>
@@ -528,6 +534,7 @@ export const App: React.FC = () => {
                           k: p.k,
                           F1: Number((p.valF1 * 100).toFixed(2)),
                           Accuracy: Number((p.valAcc * 100).toFixed(2)),
+                          ...(p.cvF1 !== undefined ? { CV_F1: Number((p.cvF1 * 100).toFixed(2)) } : {}),
                         }))}
                         margin={{ top: 8, right: 12, left: -12, bottom: 4 }}
                       >
@@ -536,16 +543,19 @@ export const App: React.FC = () => {
                         <YAxis domain={[50, 100]} stroke="#888888" tick={{ fontSize: 11 }} unit="%" />
                         <Tooltip
                           contentStyle={{
-                            background: '#121824',
-                            border: '1px solid #32425d',
+                            background: '#0a0a0a',
+                            border: '1px solid #333333',
                             borderRadius: 8,
                             fontSize: 12,
                           }}
                           formatter={(v: number) => `${v.toFixed(1)}%`}
                         />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Line type="monotone" dataKey="Accuracy" stroke="#3291ff" strokeWidth={2} dot={{ r: 3 }} />
-                        <Line type="monotone" dataKey="F1" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="Accuracy" name="Val Accuracy" stroke="#3291ff" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="F1" name="Val F1" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
+                        {kCurveModel.kCurve.some((p) => p.cvF1 !== undefined) && (
+                          <Line type="monotone" dataKey="CV_F1" name="5-Fold CV F1" stroke="#f5a623" strokeWidth={2} dot={{ r: 3 }} />
+                        )}
                       </LineChart>
                     </ResponsiveContainer>
                   </div>

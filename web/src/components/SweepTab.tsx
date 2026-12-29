@@ -14,6 +14,7 @@ import {
   DatasetPayload,
   EncodingMethod,
   KnnConfig,
+  KSelectionMethod,
   MissingMethod,
   MlpActivation,
   NeuralConfig,
@@ -94,6 +95,7 @@ export const SweepTab: React.FC<{ dataset: DatasetPayload }> = ({ dataset }) => 
   const [knnCfg, setKnnCfg] = useState<Omit<KnnConfig, 'preproc'>>({
     k: 11,
     metric: 'manhattan',
+    kMethod: 'manual',
   });
   const [nnCfg, setNnCfg] = useState<Omit<NeuralConfig, 'preproc'>>({
     variant: 'mlp3',
@@ -473,7 +475,18 @@ export const SweepTab: React.FC<{ dataset: DatasetPayload }> = ({ dataset }) => 
               <div style={{ fontSize: 12.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span className="dot a" /> Custom KNN Settings for Sweep
               </div>
-              <div className="form-grid">
+              <div className="form-grid-3">
+                <div className="field">
+                  <label>K Selection</label>
+                  <select
+                    value={knnCfg.kMethod || 'manual'}
+                    onChange={(e) => setKnnCfg({ ...knnCfg, kMethod: e.target.value as KSelectionMethod })}
+                  >
+                    <option value="manual">Manual K</option>
+                    <option value="val">Auto — Val Set</option>
+                    <option value="cv5">Auto — 5-Fold CV</option>
+                  </select>
+                </div>
                 <div className="field">
                   <label>
                     <span>Neighbors (K)</span>
@@ -484,8 +497,10 @@ export const SweepTab: React.FC<{ dataset: DatasetPayload }> = ({ dataset }) => 
                     min={1}
                     max={25}
                     step={2}
+                    disabled={(knnCfg.kMethod || 'manual') !== 'manual'}
                     value={knnCfg.k}
                     onChange={(e) => setKnnCfg({ ...knnCfg, k: Number(e.target.value) })}
+                    style={{ opacity: (knnCfg.kMethod || 'manual') === 'manual' ? 1 : 0.45 }}
                   />
                 </div>
                 <div className="field">
