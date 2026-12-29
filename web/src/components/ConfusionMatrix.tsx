@@ -13,7 +13,7 @@ export const ConfusionMatrix: React.FC<Props> = ({ title, accent, metrics }) => 
 
   const cellStyle = (val: number, isDiag: boolean): React.CSSProperties => {
     const ratio = val / maxVal;
-    const baseRgb = accent === 'a' ? '56, 189, 248' : '167, 139, 250';
+    const baseRgb = accent === 'a' ? '50, 145, 255' : '167, 139, 250';
     const alpha = isDiag ? 0.14 + ratio * 0.42 : 0.06 + ratio * 0.25;
     return {
       background: isDiag

@@ -227,7 +227,7 @@ export const App: React.FC = () => {
   if (!dataset || !savedModels || !experiments || !modelA || !modelB) {
     return (
       <div className="loading-screen">
-        <Cpu size={28} color="#38bdf8" />
+        <Cpu size={28} color="#3291ff" />
         <div>Loading Titanic dataset &amp; exported model checkpoints…</div>
       </div>
     );
@@ -474,20 +474,20 @@ export const App: React.FC = () => {
               <div style={{ width: '100%', height: 270 }}>
                 <ResponsiveContainer>
                   <BarChart data={barData} margin={{ top: 8, right: 12, left: -12, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#243044" />
-                    <XAxis dataKey="metric" stroke="#93a4be" tick={{ fontSize: 11 }} />
-                    <YAxis domain={[0, 100]} stroke="#93a4be" tick={{ fontSize: 11 }} unit="%" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#222222" />
+                    <XAxis dataKey="metric" stroke="#888888" tick={{ fontSize: 11 }} />
+                    <YAxis domain={[0, 100]} stroke="#888888" tick={{ fontSize: 11 }} unit="%" />
                     <Tooltip
                       contentStyle={{
-                        background: '#121824',
-                        border: '1px solid #32425d',
+                        background: '#0a0a0a',
+                        border: '1px solid #333333',
                         borderRadius: 8,
                         fontSize: 12,
                       }}
                       formatter={(v: number) => `${v.toFixed(1)}%`}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar dataKey="ModelA" name={`A: ${modelA.label}`} fill="#38bdf8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="ModelA" name={`A: ${modelA.label}`} fill="#3291ff" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="ModelB" name={`B: ${modelB.label}`} fill="#a78bfa" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -531,9 +531,9 @@ export const App: React.FC = () => {
                         }))}
                         margin={{ top: 8, right: 12, left: -12, bottom: 4 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#243044" />
-                        <XAxis dataKey="k" stroke="#93a4be" tick={{ fontSize: 11 }} />
-                        <YAxis domain={[50, 100]} stroke="#93a4be" tick={{ fontSize: 11 }} unit="%" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#222222" />
+                        <XAxis dataKey="k" stroke="#888888" tick={{ fontSize: 11 }} />
+                        <YAxis domain={[50, 100]} stroke="#888888" tick={{ fontSize: 11 }} unit="%" />
                         <Tooltip
                           contentStyle={{
                             background: '#121824',
@@ -544,7 +544,7 @@ export const App: React.FC = () => {
                           formatter={(v: number) => `${v.toFixed(1)}%`}
                         />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Line type="monotone" dataKey="Accuracy" stroke="#38bdf8" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="Accuracy" stroke="#3291ff" strokeWidth={2} dot={{ r: 3 }} />
                         <Line type="monotone" dataKey="F1" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
                       </LineChart>
                     </ResponsiveContainer>
@@ -574,9 +574,9 @@ export const App: React.FC = () => {
                   <div style={{ width: '100%', height: 220 }}>
                     <ResponsiveContainer>
                       <LineChart data={lossData} margin={{ top: 8, right: 12, left: -8, bottom: 4 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#243044" />
-                        <XAxis dataKey="epoch" stroke="#93a4be" tick={{ fontSize: 11 }} />
-                        <YAxis stroke="#93a4be" tick={{ fontSize: 11 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#222222" />
+                        <XAxis dataKey="epoch" stroke="#888888" tick={{ fontSize: 11 }} />
+                        <YAxis stroke="#888888" tick={{ fontSize: 11 }} />
                         <Tooltip
                           contentStyle={{
                             background: '#121824',
@@ -591,7 +591,7 @@ export const App: React.FC = () => {
                             type="monotone"
                             dataKey="lossA"
                             name={`A: ${modelA.lossLabel || 'Loss'}`}
-                            stroke="#38bdf8"
+                            stroke="#3291ff"
                             strokeWidth={2}
                             dot={false}
                           />

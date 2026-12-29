@@ -607,7 +607,7 @@ export const SweepTab: React.FC<{ dataset: DatasetPayload }> = ({ dataset }) => 
                 className="prob-bar-fill"
                 style={{
                   width: `${pctDone}%`,
-                  background: 'linear-gradient(90deg, #38bdf8, #a78bfa)',
+                  background: 'linear-gradient(90deg, #3291ff, #a78bfa)',
                 }}
               />
             </div>
@@ -671,15 +671,15 @@ export const SweepTab: React.FC<{ dataset: DatasetPayload }> = ({ dataset }) => 
             <div style={{ width: '100%', height: 280 }}>
               <ResponsiveContainer>
                 <BarChart data={chartData} margin={{ top: 8, right: 10, left: -12, bottom: 26 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#243044" />
-                  <XAxis dataKey="name" stroke="#93a4be" tick={{ fontSize: 10 }} angle={-32} textAnchor="end" interval={0} />
-                  <YAxis domain={[40, 100]} stroke="#93a4be" tick={{ fontSize: 11 }} unit="%" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#222222" />
+                  <XAxis dataKey="name" stroke="#888888" tick={{ fontSize: 10 }} angle={-32} textAnchor="end" interval={0} />
+                  <YAxis domain={[40, 100]} stroke="#888888" tick={{ fontSize: 11 }} unit="%" />
                   <Tooltip
-                    contentStyle={{ background: '#121824', border: '1px solid #32425d', borderRadius: 8, fontSize: 12 }}
+                    contentStyle={{ background: '#0a0a0a', border: '1px solid #333333', borderRadius: 8, fontSize: 12 }}
                     formatter={(v: number) => `${v.toFixed(1)}%`}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  {(target === 'both' || target === 'knn') && <Bar dataKey="KNN" fill="#38bdf8" radius={[3, 3, 0, 0]} />}
+                  {(target === 'both' || target === 'knn') && <Bar dataKey="KNN" fill="#3291ff" radius={[3, 3, 0, 0]} />}
                   {(target === 'both' || target === 'neural') && <Bar dataKey="Neural" fill="#a78bfa" radius={[3, 3, 0, 0]} />}
                 </BarChart>
               </ResponsiveContainer>
