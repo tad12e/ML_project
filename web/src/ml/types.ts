@@ -73,6 +73,13 @@ export interface NeuralConfig {
   preproc: PreprocConfig;
 }
 
+export interface ModelSlotState {
+  family: 'knn' | 'neural';
+  savedPreset: string | null;
+  knn: KnnConfig;
+  neural: NeuralConfig;
+}
+
 export interface Metrics {
   accuracy: number;
   precision_c1: number;
@@ -121,14 +128,23 @@ export interface PreprocParams {
   feature_names: string[];
 }
 
+export interface SavedModelEntry {
+  key: string;
+  config: Record<string, any>;
+  preprocessing: PreprocParams;
+  weights: Record<string, any>;
+}
+
 export interface RunResult {
   id: string;
   label: string;
   subtitle: string;
   family: 'knn' | 'neural';
-  mode: 'live' | 'saved';
+  mode: 'live' | 'saved' | 'imported';
   preprocId: string;
   featureNames: string[];
+  paramCount: number;
+  complexityLabel: string;
   nTrainUsed: number;
   nValUsed: number;
   nTestUsed: number;
@@ -139,6 +155,8 @@ export interface RunResult {
   valScores: (number | null)[];
   testPreds: number[];
   testScores: (number | null)[];
+  valY: number[];
+  testY: number[];
   lossHistory?: number[];
   lossLabel?: string;
   diverged?: boolean;
@@ -147,6 +165,7 @@ export interface RunResult {
   kCurve?: Array<{ k: number; valF1: number; valAcc: number; valAuc: number | null; cvF1?: number; cvAcc?: number }>;
   selectedK?: number;
   kMethodUsed?: KSelectionMethod;
+  exportPayload: SavedModelEntry;
   predictOne: (passenger: PassengerInput) => { pred: number; score: number | null; isProb: boolean };
 }
 
@@ -158,13 +177,6 @@ export interface PassengerInput {
   Parch: number;
   Fare: number | null;
   Embarked: 'C' | 'Q' | 'S' | null;
-}
-
-export interface SavedModelEntry {
-  key: string;
-  config: Record<string, any>;
-  preprocessing: PreprocParams;
-  weights: Record<string, any>;
 }
 
 export interface SavedModelsPayload {
@@ -183,4 +195,39 @@ export interface ExperimentsPayload {
   mlp3_64: Record<string, any>[];
   final_test_table: Record<string, any>[];
   comparison_mlp3_vs_knn: Record<string, any>[];
+}
+
+export interface FullGridPreproc {
+  id: string;
+  m: MissingMethod;
+  e: EncodingMethod;
+  s: ScalingMethod;
+  n_features: number;
+  n_train: number;
+}
+
+export interface FullGridPayload {
+  meta: {
+    generated_with: string;
+    n_preprocs: number;
+    n_knn: number;
+    n_ff: number;
+    n_mlp: number;
+    total_combinations: number;
+    val_n: number;
+    test_n: number;
+    metrics_order: string[];
+  };
+  preprocs: FullGridPreproc[];
+  knn_metrics: KnnMetric[];
+  ff_activations: SingleUnitActivation[];
+  mlp_activations: MlpActivation[];
+  ff_lrs: number[];
+  ff_epochs: number[];
+  mlp_lrs: number[];
+  mlp_epochs: number[];
+  knn_ks: number[];
+  knn: (number | null)[][];
+  ff: (number | null)[][];
+  mlp: (number | null)[][];
 }
